@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>F1 Pit Wall Dashboard</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header class="top-bar">
+  <div class="title">PIT WALL · {{ year }}</div>
+  <form class="controls">
+    <input name="driver" placeholder="HAM" />
+    <input name="year" placeholder="2024" />
+    <button>LOAD</button>
+  </form>
+</header>
+
+<section class="grid">
+  <div class="card glass">
+    <h2>Momentum Index</h2>
+    <canvas id="momentumChart"></canvas>
+    <div class="grid">
+  <div class="glass-card large">
+    <canvas id="momentumChart"></canvas>
+  </div>
+
+  <div class="glass-card">
+    <canvas id="sectorChart"></canvas>
+  </div>
+
+  <div class="glass-card">
+    <canvas id="tyreChart"></canvas>
+  </div>
+
+  {% if compare %}
+  <div class="glass-card">
+    <canvas id="compareChart"></canvas>
+  </div>
+  {% endif %}
+</div>
+  </div>
+
+  <div class="card glass">
+    <h2>Race Positions</h2>
+    <canvas id="positionChart"></canvas>
+  </div>
+</section>
+
+<script>
+  const rounds = {{ data.rounds|safe }};
+  const momentum = {{ data.momentum|safe }};
+  const positions = {{ data.positions|safe }};
+</script>
+<script src="/static/js/charts.js"></script>
+
+</body>
+</html>

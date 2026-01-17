@@ -1,0 +1,59 @@
+@font-face {
+  font-family: 'F1';
+  src: url('/static/fonts/Formula1-Regular.ttf');
+}
+
+:root {
+  --f1-red: #e10600;
+  --f1-cyan: #00e5ff;
+  --f1-yellow: #ffd000;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #1a1a24, #050509);
+  font-family: 'F1', sans-serif;
+  color: white;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.controls input, .controls button {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  color: white;
+  padding: 8px 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 40px;
+}
+
+.glass {
+  backdrop-filter: blur(20px);
+  background: rgba(255,255,255,0.05);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.large {
+  grid-column: span 2;
+}
+
+canvas {
+  filter: drop-shadow(0 0 12px rgba(225,6,0,0.25));
+}
